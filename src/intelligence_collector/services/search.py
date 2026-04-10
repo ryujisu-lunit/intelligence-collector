@@ -24,15 +24,22 @@ def run_search(
     start_date, end_date = _resolve_date_range(days=days, start_date=start_date, end_date=end_date)
     lookback_days = max(1, (date.today() - start_date).days + 1)
 
-    papers = normalize_items(
-        pubmed.fetch(query, days=lookback_days, limit=max_papers * 3)
-        + arxiv.fetch(query, days=lookback_days, limit=max_papers * 3)
-    )
+    paper_items: list[Item] = []
+    paper_items.extend(_safe_collect(pubmed.fetch, query, days=lookback_days, limit=max_papers * 3))
+    paper_items.extend(_safe_collect(arxiv.fetch, query, days=lookback_days, limit=max_papers * 3))
+    papers = normalize_items(paper_items)
     papers = _filter_date_range(papers, start_date=start_date, end_date=end_date)
     papers = deduplicate_items(papers)
     papers = summarize_items(papers)[:max_papers]
 
-    news = normalize_items(rss.fetch(query, days=lookback_days, limit=max_news * 3, feed_urls=feed_urls))
+    news_items = _safe_collect(
+        rss.fetch,
+        query,
+        days=lookback_days,
+        limit=max_news * 3,
+        feed_urls=feed_urls,
+    )
+    news = normalize_items(news_items)
     news = _filter_date_range(news, start_date=start_date, end_date=end_date)
     news = deduplicate_items(news)
     news = summarize_items(news)[:max_news]
@@ -63,3 +70,10 @@ def _filter_date_range(items: list[Item], *, start_date: date, end_date: date) -
     start_dt = datetime.combine(start_date, time.min, tzinfo=UTC)
     end_dt = datetime.combine(end_date, time.max, tzinfo=UTC)
     return [item for item in items if start_dt <= item.published_at.astimezone(UTC) <= end_dt]
+
+
+def _safe_collect(collector, query: str, **kwargs) -> list[Item]:
+    try:
+        return collector(query, **kwargs)
+    except Exception:
+        return []
