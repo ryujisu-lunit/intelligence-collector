@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligence Collector</title>
+    <link rel="stylesheet" href="/static/app.css?v=20260410c" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NotebookLM Research Desk</p>
+          <h1>논문과 기사 인텔리전스를 카드뉴스처럼 빠르게 검토하세요</h1>
+          <p class="hero-text">
+            키워드를 입력하면 Product Manager 관점에서 읽기 쉬운 요약 카드가 생성됩니다.
+            논문과 기사 결과는 분리해서 보여주되 같은 패턴으로 비교할 수 있습니다.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <form id="search-form" class="search-panel">
+            <div class="query-help">
+              <p class="query-help-title">검색 규칙</p>
+              <p class="query-help-text">
+                `AND`, `OR`를 대문자로 쓰면 Boolean 검색으로 동작합니다.
+                소문자 `and`, `or`는 일반 문장으로 해석합니다.
+              </p>
+              <p class="query-help-text">
+                예시: `AI AND radiology`, `breast cancer OR mammography`, `Breast cancer and risk`
+              </p>
+            </div>
+            <label class="field">
+              <span>검색 키워드</span>
+              <textarea id="query" name="query" rows="3" placeholder="예: AI radiology AND breast cancer" required></textarea>
+            </label>
+            <div class="grid-fields grid-fields-wide">
+              <label class="field">
+                <span>시작일</span>
+                <input id="start_date" name="start_date" type="date" />
+              </label>
+              <label class="field">
+                <span>종료일</span>
+                <input id="end_date" name="end_date" type="date" />
+              </label>
+              <label class="field">
+                <span>논문 카드 수</span>
+                <input id="max_papers" name="max_papers" type="number" min="1" max="20" value="6" />
+              </label>
+              <label class="field">
+                <span>기사 카드 수</span>
+                <input id="max_news" name="max_news" type="number" min="1" max="20" value="6" />
+              </label>
+            </div>
+            <button id="submit-button" class="primary-button" type="submit">카드 생성하기</button>
+            <p id="status" class="status-text">검색 조건을 입력하고 결과를 생성해보세요.</p>
+            <div class="source-board">
+              <div class="source-group">
+                <p class="source-label">논문 소스</p>
+                <div class="source-chips">
+                  <span class="source-chip">PubMed</span>
+                  <span class="source-chip">arXiv</span>
+                </div>
+              </div>
+              <div class="source-group">
+                <p class="source-label">기사 소스</p>
+                <div class="source-chips">
+                  <span class="source-chip">Healthcare IT News</span>
+                  <span class="source-chip">MobiHealthNews</span>
+                  <span class="source-chip">Fierce Healthcare</span>
+                  <span class="source-chip">MedCity News</span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </header>
+
+      <main class="results-shell">
+        <section class="result-section">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Papers</p>
+              <h2>논문 검색 결과</h2>
+            </div>
+            <span id="papers-count" class="count-pill">0 cards</span>
+          </div>
+          <div id="papers-grid" class="cards-grid empty-state">
+            <div class="empty-card">아직 생성된 논문 카드가 없습니다.</div>
+          </div>
+        </section>
+
+        <section class="result-section">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">News</p>
+              <h2>기사 검색 결과</h2>
+            </div>
+            <span id="news-count" class="count-pill">0 cards</span>
+          </div>
+          <div id="news-grid" class="cards-grid empty-state">
+            <div class="empty-card">아직 생성된 기사 카드가 없습니다.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="card-template">
+      <article class="intel-card">
+        <div class="card-topline">
+          <span class="card-source"></span>
+          <span class="card-date"></span>
+        </div>
+        <h3 class="card-title"></h3>
+        <p class="card-message"></p>
+        <div class="card-footer">
+          <span class="card-type"></span>
+          <button class="detail-link" type="button">상세 보기</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js?v=20260410c" defer></script>
+  </body>
+</html>

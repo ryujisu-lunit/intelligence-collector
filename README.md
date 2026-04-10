@@ -41,3 +41,39 @@ Outputs are written to `outputs/<timestamp>/`.
 ## Current Status
 
 The project now fetches live data from PubMed, arXiv, and selected RSS feeds. Summarization is still template-based; the next upgrade is replacing that with an LLM-backed structured summarizer.
+
+## Web App
+
+```bash
+source .venv/bin/activate
+intelligence-collector-web
+```
+
+Open `http://127.0.0.1:8000`.
+
+## Vercel Deployment
+
+The repository is now prepared for Vercel with:
+
+- `api/index.py` as the FastAPI entrypoint
+- `public/` for static assets
+- `vercel.json` rewrites for `/api/*` and `/detail/:id`
+
+Deploy steps:
+
+```bash
+npm i -g vercel
+vercel
+vercel --prod
+```
+
+Recommended environment variables in Vercel:
+
+- `NCBI_EMAIL`
+- `NCBI_API_KEY`
+
+You can test the deployment shape locally with:
+
+```bash
+vercel dev
+```

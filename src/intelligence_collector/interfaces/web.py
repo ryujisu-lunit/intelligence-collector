@@ -15,7 +15,13 @@ from intelligence_collector.services.search import run_search
 from intelligence_collector.settings import DEFAULT_MAX_NEWS, DEFAULT_MAX_PAPERS
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-STATIC_DIR = BASE_DIR / "static"
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PACKAGE_STATIC_DIR = BASE_DIR / "static"
+PUBLIC_DIR = PROJECT_ROOT / "public"
+PUBLIC_STATIC_DIR = PUBLIC_DIR / "static"
+STATIC_DIR = PUBLIC_STATIC_DIR if PUBLIC_STATIC_DIR.exists() else PACKAGE_STATIC_DIR
+INDEX_FILE = PUBLIC_DIR / "index.html" if (PUBLIC_DIR / "index.html").exists() else PACKAGE_STATIC_DIR / "index.html"
+DETAIL_FILE = PUBLIC_DIR / "detail.html" if (PUBLIC_DIR / "detail.html").exists() else PACKAGE_STATIC_DIR / "detail.html"
 RESULT_CACHE: dict[str, dict[str, Any]] = {}
 
 app = FastAPI(title="Intelligence Collector")
@@ -38,12 +44,12 @@ class SearchRequest(BaseModel):
 
 @app.get("/")
 def index() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(INDEX_FILE)
 
 
 @app.get("/detail/{item_id}")
 def detail_page(item_id: str) -> FileResponse:
-    return FileResponse(STATIC_DIR / "detail.html")
+    return FileResponse(DETAIL_FILE)
 
 
 @app.post("/api/search")

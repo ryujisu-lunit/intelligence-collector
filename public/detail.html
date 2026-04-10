@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligence Detail</title>
+    <link rel="stylesheet" href="/static/app.css?v=20260410c" />
+  </head>
+  <body data-page="detail">
+    <div class="detail-shell">
+      <a class="back-link" href="/" target="_self">메인으로 돌아가기</a>
+      <article id="detail-card" class="detail-card">
+        <p id="detail-type" class="detail-kicker">Loading</p>
+        <h1 id="detail-title">상세 정보를 불러오는 중입니다.</h1>
+        <div class="detail-meta">
+          <span id="detail-source"></span>
+          <span id="detail-date"></span>
+        </div>
+        <div class="language-toggle" role="tablist" aria-label="summary language">
+          <button id="lang-en" class="lang-button active" type="button">English</button>
+          <button id="lang-ko" class="lang-button" type="button">한국어</button>
+        </div>
+        <section>
+          <h2>핵심 메시지</h2>
+          <p id="detail-message"></p>
+        </section>
+        <section>
+          <h2>요약</h2>
+          <p id="detail-summary"></p>
+        </section>
+        <section>
+          <h2>원문/초록</h2>
+          <p id="detail-abstract"></p>
+        </section>
+        <section>
+          <h2>NotebookLM 워크플로우</h2>
+          <p id="detail-authors"></p>
+          <div class="detail-actions">
+            <div class="action-row">
+              <button id="copy-source-button" class="action-button subtle-action" type="button">
+                원문 링크 복사
+              </button>
+              <button id="notebooklm-open-button" class="action-button subtle-action" type="button">
+                링크 복사 + NotebookLM 열기
+              </button>
+              <button id="notebooklm-slides-button" class="action-button" type="button">
+                슬라이드자료 만들기
+              </button>
+              <button id="notebooklm-audio-button" class="action-button" type="button">
+                오디오 오버뷰 만들기
+              </button>
+            </div>
+            <p id="detail-action-status" class="detail-action-status">
+              원하는 버튼을 누르면 링크와 NotebookLM용 프롬프트를 복사하고 새 창으로 엽니다.
+            </p>
+          </div>
+          <p><a id="detail-url" href="#" target="_blank" rel="noreferrer">원문 열기</a></p>
+        </section>
+      </article>
+    </div>
+    <script src="/static/app.js?v=20260410c" defer></script>
+  </body>
+</html>
