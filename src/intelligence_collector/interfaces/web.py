@@ -105,10 +105,19 @@ def _store_item(item: Item) -> dict[str, Any]:
 
 
 def _card_message(item: Item) -> str:
-    if item.why_it_matters:
-        return item.why_it_matters
-    text = item.abstract_or_snippet or item.summary
-    return text[:180].strip() + ("..." if len(text) > 180 else "")
+    text = item.summary_ko or item.summary or item.why_it_matters or item.abstract_or_snippet
+    compact = " ".join(text.split()).strip()
+    if not compact:
+        return ""
+    for separator in [". ", "! ", "? ", "다. ", "요. "]:
+        if separator in compact:
+            sentence = compact.split(separator, 1)[0].strip()
+            if separator.strip():
+                suffix = separator.strip()[0]
+                if suffix in {".", "!", "?"}:
+                    return sentence + suffix
+                return sentence + separator.strip()
+    return compact[:180] + ("..." if len(compact) > 180 else "")
 
 
 def main() -> None:

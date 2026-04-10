@@ -5,6 +5,9 @@ DEFAULT_RSS_FEEDS: tuple[tuple[str, str], ...] = (
     ("MobiHealthNews", "https://www.mobihealthnews.com/content-feed/all"),
     ("Fierce Healthcare", "https://www.fiercehealthcare.com/rss/xml"),
     ("MedCity News", "https://medcitynews.com/feed/"),
+    ("HIT Consultant", "https://hitconsultant.net/feed/"),
+    ("Rock Health", "https://rockhealth.com/feed/"),
+    ("HealthTech Magazine", "https://healthtechmagazine.net/rss.xml"),
 )
 
 DEFAULT_DAYS = 7
